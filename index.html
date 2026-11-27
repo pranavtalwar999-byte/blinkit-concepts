@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blinkit – Feature Concepts</title>
+<style>
+  :root{
+    --yellow:#F8CB46; --green:#0C831F; --green-d:#096a18; --green-l:#E8F5EA;
+    --ink:#1C1C1C; --sub:#666; --line:#ECECEC; --bg:#F4F6F8; --red:#D9342B; --amber:#B7791F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4}
+  header{max-width:1200px;margin:0 auto;padding:40px 20px 10px;text-align:center}
+  .tag{display:inline-block;background:var(--ink);color:#fff;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin-bottom:14px}
+  h1{font-size:32px;font-weight:800;letter-spacing:-.02em}
+  h1 span{background:var(--yellow);padding:0 8px;border-radius:6px}
+  header p{color:var(--sub);max-width:640px;margin:10px auto 0;font-size:15px}
+  .grid{max-width:1200px;margin:0 auto;padding:30px 20px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:36px;justify-items:center}
+  .col{width:100%;max-width:360px}
+  .num{font-size:12px;font-weight:700;color:var(--green);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+  .col h2{font-size:20px;font-weight:800;margin-bottom:14px}
+
+  /* phone */
+  .phone{width:100%;max-width:340px;height:680px;background:#fff;border-radius:38px;border:10px solid #111;box-shadow:0 20px 50px rgba(0,0,0,.15);overflow:hidden;position:relative;display:flex;flex-direction:column;margin:0 auto}
+  .status{height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:12px;font-weight:600;flex-shrink:0}
+  .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:110px;height:22px;background:#111;border-radius:0 0 14px 14px}
+  .appbar{padding:8px 16px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);flex-shrink:0}
+  .back{font-size:20px;color:var(--ink)}
+  .appbar .t{font-weight:700;font-size:15px}
+  .appbar .s{font-size:11px;color:var(--sub)}
+  .screen{flex:1;overflow:hidden;padding:14px;background:#FAFAFA;display:flex;flex-direction:column;gap:12px}
+  .card{background:#fff;border-radius:14px;padding:14px;border:1px solid var(--line)}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:20px}
+  .pill.g{background:var(--green-l);color:var(--green)}
+  .pill.r{background:#FDECEA;color:var(--red)}
+  .pill.a{background:#FFF4DE;color:var(--amber)}
+  .btn{display:block;width:100%;border:none;border-radius:12px;padding:13px;font-weight:700;font-size:14px;text-align:center;font-family:inherit}
+  .btn.p{background:var(--green);color:#fff}
+  .btn.o{background:#fff;color:var(--ink);border:1.5px solid #D6D6D6}
+  .btn small{display:block;font-weight:500;font-size:11px;opacity:.85;margin-top:2px}
+  .muted{color:var(--sub);font-size:12px}
+  .row{display:flex;justify-content:space-between;align-items:center}
+  .thumb{width:44px;height:44px;border-radius:10px;background:#F1F1F1;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+
+  /* feature 1 */
+  .alert-top{display:flex;gap:10px;align-items:flex-start}
+  .alert-ic{width:34px;height:34px;border-radius:50%;background:#FDECEA;color:var(--red);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+  .eta{display:flex;align-items:center;gap:8px;background:var(--green-l);border-radius:10px;padding:10px;font-size:12px;color:var(--green-d);font-weight:600}
+  .choice{display:flex;flex-direction:column;gap:9px}
+  .hint{font-size:11px;color:var(--sub);text-align:center}
+
+  /* feature 2 */
+  .avatars{display:flex;gap:8px}
+  .av{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--sub)}
+  .av i{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;color:#fff;font-size:13px;position:relative}
+  .av i b{position:absolute;right:-2px;bottom:-2px;width:15px;height:15px;border-radius:50%;border:2px solid #fff;font-size:8px;display:flex;align-items:center;justify-content:center}
+  .c1{background:#0C831F}.c2{background:#3B6FD8}.c3{background:#9B51E0}.c4{background:#E07A2F}
+  .split-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+  .split-row:last-child{border-bottom:none}
+  .dot{width:24px;height:24px;border-radius:50%;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .split-row .who{flex:1}
+  .split-row .who div{font-weight:700}
+  .split-row .amt{font-weight:800;text-align:right}
+  .progress{height:6px;background:#EEE;border-radius:4px;overflow:hidden;margin:8px 0 4px}
+  .progress div{height:100%;width:50%;background:var(--green)}
+
+  /* feature 3 */
+  .photo{border-radius:12px;overflow:hidden;position:relative;background:#E9E2D4}
+  .photo svg{display:block;width:100%;height:auto}
+  .stamp{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;padding:4px 8px;border-radius:6px}
+  .live{position:absolute;right:8px;top:8px;background:#fff;color:var(--green);font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px}
+  .check-big{display:flex;align-items:center;gap:10px;background:var(--green-l);border:1px solid #CFE8D3;border-radius:12px;padding:10px 12px}
+  .check-big .ok{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+  .check-big .big{font-weight:800;color:var(--green-d);font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .chips span{font-size:10.5px;background:#fff;border:1px solid var(--line);padding:3px 7px;border-radius:12px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .two .btn{padding:11px;font-size:12.5px}
+
+  /* explainer */
+  .explain{margin-top:18px;background:#fff;border-radius:16px;padding:16px 18px;border:1px solid var(--line)}
+  .explain dt{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin-top:10px}
+  .explain dt:first-child{margin-top:0}
+  .explain dd{font-size:14px;margin-top:3px}
+  .explain dd.fix{color:var(--green-d);font-weight:600}
+  footer{text-align:center;color:#999;font-size:12px;padding:10px 20px 40px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">Product Workshop · Concept Mockup</div>
+  <h1>3 New Features for <span>Blinkit</span></h1>
+  <p>Fixing the three most common frustrations in quick-commerce grocery orders: missing items, splitting the bill, and bad produce.</p>
+</header>
+
+<section class="grid">
+
+  <!-- ============ FEATURE 1 ============ -->
+  <div class="col">
+    <div class="num">Feature 01 · Recovery</div>
+    <h2>"Bring it, don't refund it"</h2>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="status"><span>9:41</span><span>●●● 5G ▮</span></div>
+      <div class="appbar"><span class="back">←</span><div><div class="t">Order #BK48213</div><div class="s">Arriving in 6 mins</div></div></div>
+      <div class="screen">
+        <div class="card">
+          <div class="alert-top">
+            <div class="alert-ic">!</div>
+            <div>
+              <div style="font-weight:800;font-size:15px">1 item is missing from your order</div>
+              <div class="muted" style="margin-top:2px">It went out of stock while your order was being packed.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex;gap:12px;align-items:center">
+          <div class="thumb">🥛</div>
+          <div style="flex:1">
+            <div style="font-weight:700;font-size:13.5px">Amul Taaza Toned Milk</div>
+            <div class="muted">500 ml · Qty 1</div>
+          </div>
+          <div style="font-weight:800">₹30</div>
+        </div>
+
+        <div class="card">
+          <div style="font-weight:800;font-size:14px;margin-bottom:10px">What would you like us to do?</div>
+          <div class="choice">
+            <button class="btn p">🛵 Deliver it free in 10 mins<small>Sent from the next nearest store, at no extra cost</small></button>
+            <button class="btn o">Take the ₹30 refund<small>Credited to your original payment method</small></button>
+          </div>
+        </div>
+
+        <div class="eta">⚡ Your other 11 items are still on the way. Nothing is delayed.</div>
+        <div class="hint">If you don't choose in 2 mins, we'll deliver the item automatically.</div>
+      </div>
+    </div>
+    <dl class="explain">
+      <dt>Problem</dt><dd>When an item is missing, the app refunds it automatically, but the customer still has no milk.</dd>
+      <dt>Solution</dt><dd>Give the customer a choice: free delivery of the missing item in 10 minutes, or the refund.</dd>
+      <dt>Insight</dt><dd class="fix">Most people wanted the milk, not ₹30 back.</dd>
+    </dl>
+  </div>
+
+  <!-- ============ FEATURE 2 ============ -->
+  <div class="col">
+    <div class="num">Feature 02 · Social</div>
+    <h2>Split Order</h2>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="status"><span>9:41</span><span>●●● 5G ▮</span></div>
+      <div class="appbar"><span class="back">←</span><div><div class="t">Flat 304 · Shared Cart</div><div class="s">4 roommates · 9 items</div></div></div>
+      <div class="screen">
+        <div class="card">
+          <div class="row" style="margin-bottom:10px">
+            <div style="font-weight:800;font-size:14px">Ordering together</div>
+            <span class="pill g">+ Invite</span>
+          </div>
+          <div class="avatars">
+            <div class="av"><i class="c1">Y<b style="background:var(--green)">✓</b></i>You</div>
+            <div class="av"><i class="c2">R<b style="background:var(--green)">✓</b></i>Rohan</div>
+            <div class="av"><i class="c3">A<b style="background:#C9C9C9">…</b></i>Aditya</div>
+            <div class="av"><i class="c4">K<b style="background:#C9C9C9">…</b></i>Karan</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:10px 14px">
+          <div style="font-weight:800;font-size:14px;margin-bottom:2px">Bill split</div>
+          <div class="muted" style="margin-bottom:4px">Each person pays for their own items, plus a share of one delivery fee</div>
+          <div class="split-row"><div class="dot c1">Y</div><div class="who"><div>You</div><span class="muted">Milk, Maggi 4-pack · ₹86</span></div><div class="amt">₹93.50<br><span class="pill g">Paid</span></div></div>
+          <div class="split-row"><div class="dot c2">R</div><div class="who"><div>Rohan</div><span class="muted">Lay's ×2, Coke · ₹80</span></div><div class="amt">₹87.50<br><span class="pill g">Paid</span></div></div>
+          <div class="split-row"><div class="dot c3">A</div><div class="who"><div>Aditya</div><span class="muted">Bread, Eggs · ₹99</span></div><div class="amt">₹106.50<br><span class="pill a">Pending</span></div></div>
+          <div class="split-row"><div class="dot c4">K</div><div class="who"><div>Karan</div><span class="muted">Bananas, Curd · ₹83</span></div><div class="amt">₹90.50<br><span class="pill a">Pending</span></div></div>
+        </div>
+
+        <div class="card" style="padding:10px 14px">
+          <div class="row" style="font-size:12.5px"><span>Items total</span><span>₹348</span></div>
+          <div class="row" style="font-size:12.5px;margin-top:3px"><span>Delivery fee (₹30 ÷ 4)</span><span style="color:var(--green);font-weight:700">₹7.50 each</span></div>
+          <div class="row" style="font-weight:800;margin-top:6px"><span>Order total</span><span>₹378</span></div>
+          <div class="progress"><div></div></div>
+          <div class="muted">2 of 4 paid. The order is placed once everyone pays.</div>
+        </div>
+
+        <button class="btn p">Send UPI reminder to Aditya & Karan</button>
+      </div>
+    </div>
+    <dl class="explain">
+      <dt>Problem</dt><dd>Roommates either place 4 separate orders and pay 4 delivery fees, or one person pays and has to chase everyone for money.</dd>
+      <dt>Solution</dt><dd>4 roommates build one cart. The app splits the bill per person through UPI, and the single delivery fee is shared.</dd>
+      <dt>Why us</dt><dd class="fix">Very relatable for a student team, and we can find test users easily.</dd>
+    </dl>
+  </div>
+
+  <!-- ============ FEATURE 3 ============ -->
+  <div class="col">
+    <div class="num">Feature 03 · Prevention</div>
+    <h2>"Packed & Checked" Photo</h2>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="status"><span>9:41</span><span>●●● 5G ▮</span></div>
+      <div class="appbar"><span class="back">←</span><div><div class="t">Your order is packed</div><div class="s">Rider leaves in 1 min</div></div></div>
+      <div class="screen">
+        <div class="photo">
+          <!-- illustrative stand-in for the packer's real photo -->
+          <svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="190" fill="#E9E2D4"/>
+            <rect x="0" y="140" width="300" height="50" fill="#D8CFBE"/>
+            <path d="M70 70 L230 70 L218 175 L82 175 Z" fill="#F6F1E7" stroke="#CFC5B2" stroke-width="2"/>
+            <path d="M105 70 Q105 38 150 38 Q195 38 195 70" fill="none" stroke="#CFC5B2" stroke-width="5"/>
+            <rect x="92" y="34" width="26" height="46" rx="4" fill="#fff" stroke="#9BB7D9" stroke-width="2"/>
+            <rect x="92" y="46" width="26" height="12" fill="#3B6FD8"/>
+            <rect x="178" y="40" width="34" height="40" rx="3" fill="#E7B65C"/>
+            <rect x="182" y="46" width="26" height="8" fill="#C7952F"/>
+            <circle cx="125" cy="72" r="15" fill="#E23B2E"/><circle cx="148" cy="66" r="15" fill="#EB4A37"/><circle cx="170" cy="74" r="14" fill="#D93427"/>
+            <path d="M121 58 l4 5 l4 -5 M144 52 l4 5 l4 -5 M166 61 l4 5 l4 -5" stroke="#2E7D32" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M196 66 q22 -22 34 4 q-14 -6 -34 -4z" fill="#F2C94C"/>
+            <ellipse cx="108" cy="80" rx="13" ry="6" fill="#4CAF50"/>
+          </svg>
+          <div class="live">📷 Real photo</div>
+          <div class="stamp">Packed by Suresh · Store #217 · 9:40 PM</div>
+        </div>
+
+        <div class="check-big">
+          <div class="ok">✓</div>
+          <div><div class="big">12/12 items packed ✓</div><div class="muted">Fresh produce checked by the packer</div></div>
+        </div>
+
+        <div class="card" style="padding:12px">
+          <div style="font-weight:800;font-size:13px;margin-bottom:8px">Checked items</div>
+          <div class="chips">
+            <span>✓ Tomatoes 500g</span><span>✓ Milk 500ml</span><span>✓ Bananas ×6</span><span>✓ Eggs ×6</span><span>✓ Bread</span><span>✓ Onions 1kg</span><span>+6 more</span>
+          </div>
+        </div>
+
+        <div class="muted" style="text-align:center">See something wrong in the photo? Tell us before the rider leaves.</div>
+        <div class="two">
+          <button class="btn o">Report an issue</button>
+          <button class="btn p">Looks good 👍</button>
+        </div>
+      </div>
+    </div>
+    <dl class="explain">
+      <dt>Problem</dt><dd>Rotten produce and "item was missing" complaints, with no proof for either the customer or the store.</dd>
+      <dt>Solution</dt><dd>Before the rider leaves, the app shows a real photo of your bag taken by the packer, with a "12/12 items packed ✓" line. You see your tomatoes before they arrive.</dd>
+      <dt>Fixes</dt><dd class="fix">Rotten produce and "item was missing" disputes, because both sides have proof.</dd>
+    </dl>
+  </div>
+
+</section>
+
+<footer>Student concept mockup for a product workshop. Not affiliated with or endorsed by Blinkit. Names, prices and photos are illustrative.</footer>
+</body>
+</html>
